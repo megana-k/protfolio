@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megana Kurugodu — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --paper: #EFEAE0;
+  --surface: #F8F6F0;
+  --ink: #1B2A2E;
+  --ink-soft: #4A5A5C;
+  --teal: #1F6F6B;
+  --teal-deep: #143F3D;
+  --amber: #C9922F;
+  --line: #C9C2B2;
+  --white: #FFFFFF;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter', sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a{color:inherit;}
+
+.wrap{
+  max-width:920px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(239,234,224,0.88);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:16px; padding-bottom:16px;
+}
+.logo{
+  font-family:'JetBrains Mono', monospace;
+  font-size:14px;
+  color:var(--teal-deep);
+  letter-spacing:0.5px;
+}
+.logo span{color:var(--amber);}
+.navlinks{
+  display:flex; gap:28px;
+  list-style:none;
+  font-size:14px;
+  font-weight:500;
+}
+.navlinks a{
+  text-decoration:none;
+  color:var(--ink-soft);
+  transition:color 0.2s;
+  position:relative;
+}
+.navlinks a:hover, .navlinks a:focus-visible{color:var(--teal-deep);}
+.navlinks a:focus-visible{outline:2px solid var(--teal); outline-offset:4px; border-radius:2px;}
+
+@media (max-width:640px){
+  .navlinks{gap:16px; font-size:12.5px;}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:88px 0 64px;
+  position:relative;
+}
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  color:var(--teal);
+  letter-spacing:1px;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:8px; height:8px;
+  background:var(--amber);
+  border-radius:50%;
+  display:inline-block;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1; transform:scale(1);}
+  50%{opacity:0.4; transform:scale(0.8);}
+}
+
+h1{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700;
+  font-size:clamp(38px, 6vw, 60px);
+  line-height:1.05;
+  color:var(--ink);
+  letter-spacing:-0.5px;
+}
+h1 .accent{color:var(--teal);}
+
+.hero-sub{
+  margin-top:20px;
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:560px;
+}
+
+.hero-cta{
+  margin-top:32px;
+  display:flex; gap:14px; flex-wrap:wrap;
+}
+.btn{
+  font-family:'Inter', sans-serif;
+  font-weight:600;
+  font-size:14.5px;
+  padding:12px 22px;
+  border-radius:6px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform 0.18s ease, box-shadow 0.18s ease;
+  border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:focus-visible{outline:2px solid var(--teal-deep); outline-offset:2px;}
+.btn-primary{
+  background:var(--teal-deep);
+  color:var(--white);
+  box-shadow:0 3px 0 var(--ink-soft, #143F3D);
+}
+.btn-primary:hover{box-shadow:0 5px 14px rgba(20,63,61,0.35);}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn-ghost:hover{border-color:var(--teal); color:var(--teal-deep);}
+
+/* ---------- PIPELINE SIGNATURE ---------- */
+.pipeline{
+  margin-top:56px;
+  padding:26px 24px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow-x:auto;
+}
+.pipeline-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  letter-spacing:0.5px;
+  margin-bottom:18px;
+  text-transform:uppercase;
+}
+.pipeline-track{
+  display:flex;
+  align-items:center;
+  gap:0;
+  min-width:600px;
+}
+.p-node{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+  width:140px;
+}
+.p-dot{
+  width:14px; height:14px;
+  border-radius:50%;
+  background:var(--teal);
+  border:3px solid var(--surface);
+  outline:2px solid var(--teal);
+  position:relative;
+  z-index:2;
+}
+.p-node:nth-child(odd) .p-dot{background:var(--amber); outline-color:var(--amber);}
+.p-text{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  text-align:center;
+  color:var(--ink);
+  font-weight:500;
+}
+.p-sub{
+  font-size:10.5px;
+  color:var(--ink-soft);
+  text-align:center;
+}
+.p-connector{
+  flex-grow:1;
+  height:2px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  min-width:24px;
+  margin-top:-38px;
+  position:relative;
+}
+.p-connector::after{
+  content:"›";
+  position:absolute;
+  right:-2px; top:-11px;
+  color:var(--ink-soft);
+  font-size:16px;
+}
+
+@media (max-width:640px){
+  .pipeline-track{min-width:520px;}
+}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0;}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:36px;
+}
+.section-num{
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  color:var(--amber);
+}
+h2{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:28px;
+  font-weight:600;
+  color:var(--ink);
+}
+.rule{
+  flex-grow:1;
+  height:1px;
+  background:var(--line);
+}
+
+#about{border-top:1px solid var(--line);}
+.about-text{
+  font-size:16.5px;
+  color:var(--ink-soft);
+  max-width:640px;
+}
+
+/* ---------- EXPERIENCE (build-log style) ---------- */
+.log{
+  position:relative;
+  padding-left:28px;
+}
+.log::before{
+  content:"";
+  position:absolute;
+  left:5px; top:8px; bottom:8px;
+  width:2px;
+  background:var(--line);
+}
+.log-entry{
+  position:relative;
+  padding-bottom:36px;
+}
+.log-entry:last-child{padding-bottom:0;}
+.log-entry::before{
+  content:"";
+  position:absolute;
+  left:-28px; top:6px;
+  width:12px; height:12px;
+  border-radius:50%;
+  background:var(--teal);
+  border:2px solid var(--paper);
+  outline:2px solid var(--teal);
+}
+.log-status{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--teal);
+  background:rgba(31,111,107,0.1);
+  padding:3px 9px;
+  border-radius:4px;
+  display:inline-block;
+  margin-bottom:8px;
+  letter-spacing:0.3px;
+}
+.log-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:19px;
+  font-weight:600;
+  color:var(--ink);
+}
+.log-org{
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-top:2px;
+  margin-bottom:12px;
+}
+.log-entry ul{
+  padding-left:18px;
+  color:var(--ink-soft);
+  font-size:15px;
+}
+.log-entry li{margin-bottom:6px;}
+.log-entry li::marker{color:var(--amber);}
+
+/* ---------- PROJECTS ---------- */
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+@media (max-width:640px){
+  .projects-grid{grid-template-columns:1fr;}
+}
+.pcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:24px;
+  transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pcard:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 24px rgba(27,42,46,0.08);
+  border-color:var(--teal);
+}
+.pcard-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:6px;
+}
+.pcard-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:18px;
+  font-weight:600;
+}
+.pcard-date{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  margin-left:12px;
+}
+.pcard-tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color:var(--amber);
+  margin-bottom:12px;
+  display:block;
+}
+.pcard ul{
+  padding-left:16px;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.pcard li{margin-bottom:6px;}
+.pcard li::marker{color:var(--teal);}
+
+/* ---------- SKILLS ---------- */
+.skill-group{margin-bottom:22px;}
+.skill-group:last-child{margin-bottom:0;}
+.skill-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:10px;
+}
+.chips{display:flex; flex-wrap:wrap; gap:9px;}
+.chip{
+  font-family:'Inter', sans-serif;
+  font-size:13.5px;
+  font-weight:500;
+  padding:7px 14px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:20px;
+  color:var(--ink);
+  transition:border-color 0.2s, color 0.2s;
+}
+.chip:hover{border-color:var(--teal); color:var(--teal-deep);}
+
+/* ---------- EDUCATION TABLE ---------- */
+.edu-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14.5px;
+}
+.edu-table th{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  color:var(--ink-soft);
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:2px solid var(--line);
+}
+.edu-table td{
+  padding:14px 12px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+}
+.edu-table tr:last-child td{border-bottom:none;}
+.edu-score{
+  font-family:'JetBrains Mono', monospace;
+  color:var(--teal-deep);
+  font-weight:500;
+}
+
+/* ---------- CERTS + ACHIEVEMENTS ---------- */
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+}
+@media (max-width:640px){
+  .two-col{grid-template-columns:1fr; gap:36px;}
+}
+.mini-head{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:14px;
+  color:var(--ink);
+}
+.simple-list{list-style:none;}
+.simple-list li{
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+  color:var(--ink-soft);
+  display:flex;
+  gap:10px;
+}
+.simple-list li:last-child{border-bottom:none;}
+.simple-list li::before{
+  content:"▸";
+  color:var(--amber);
+  flex-shrink:0;
+}
+
+/* ---------- FOOTER / CONTACT ---------- */
+footer{
+  background:var(--teal-deep);
+  color:var(--white);
+  padding:56px 0 40px;
+  margin-top:40px;
+}
+footer h2{color:var(--white);}
+footer .section-num{color:var(--amber);}
+footer .rule{background:rgba(255,255,255,0.2);}
+.contact-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:12px;
+}
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:14px;
+  text-decoration:none;
+  color:var(--white);
+  transition:background 0.2s;
+}
+.contact-item:hover{background:rgba(255,255,255,0.14);}
+.contact-item:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+.foot-note{
+  margin-top:36px;
+  font-size:12.5px;
+  color:rgba(255,255,255,0.5);
+  font-family:'JetBrains Mono', monospace;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">megana<span>.k</span>()</div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">OPEN TO SOFTWARE / AI ENGINEERING INTERNSHIPS</div>
+    <h1>Megana Kurugodu<br><span class="accent">builds pipelines</span> that turn<br>messy data into decisions.</h1>
+    <p class="hero-sub">CSE undergrad at Sri Venkateswara College of Engineering, focused on AI automation, LLM-driven document intelligence, and shipping things that actually run in production.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:megana.k102006@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/megana-kurugodu" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="tel:+917013024910">+91 70130 24910</a>
+    </div>
+
+    <div class="pipeline" aria-label="Current project pipeline: AI Car Lease Contract Analyzer">
+      <div class="pipeline-label">// current build — AI car lease contract analyzer</div>
+      <div class="pipeline-track">
+        <div class="p-node">
+          <div class="p-dot"></div>
+          <div class="p-text">Lease PDF</div>
+          <div class="p-sub">raw contract</div>
+        </div>
+        <div class="p-connector"></div>
+        <div class="p-node">
+          <div class="p-dot"></div>
+          <div class="p-text">Extract</div>
+          <div class="p-sub">pdfplumber + OCR</div>
+        </div>
+        <div class="p-connector"></div>
+        <div class="p-node">
+          <div class="p-dot"></div>
+          <div class="p-text">Analyze</div>
+          <div class="p-sub">LLM reads terms</div>
+        </div>
+        <div class="p-connector"></div>
+        <div class="p-node">
+          <div class="p-dot"></div>
+          <div class="p-text">Summary</div>
+          <div class="p-sub">APR, term, cost</div>
+        </div>
+        <div class="p-connector"></div>
+        <div class="p-node">
+          <div class="p-dot"></div>
+          <div class="p-text">Suggest</div>
+          <div class="p-sub">negotiation tips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>About</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="about-text">I'm a third-year Computer Science student who likes taking something manual and slow — reading a contract, checking prices, running a script by hand — and rebuilding it as an automated system. Most of my work sits at the intersection of Python, LLMs, and workflow automation: extracting structure from unstructured documents, wiring up event-driven pipelines, and shipping bots people can actually talk to. I'm looking for an internship where I can do that at a larger scale.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Experience</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-status">● in progress — feb 2026</div>
+        <div class="log-title">AI &amp; ML Intern — Infosys Springboard</div>
+        <div class="log-org">AI Car Lease Contract Analyzer</div>
+        <ul>
+          <li>Built an AI-based system to extract key terms — APR, payments, lease duration — from car lease contract PDFs using LLMs.</li>
+          <li>Implemented PDF text extraction in Python using pdfplumber and OCR for automated document analysis.</li>
+          <li>Generated contract summaries and AI-driven negotiation suggestions to support better decision-making.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Projects</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="pcard">
+        <div class="pcard-top">
+          <div class="pcard-title">ShopSmart AI</div>
+          <div class="pcard-date">Jan 2026</div>
+        </div>
+        <span class="pcard-tag">automation · n8n · telegram</span>
+        <ul>
+          <li>Production-ready AI shopping assistant with real-time Amazon India product search and AI-driven styling recommendations.</li>
+          <li>Integrated a Telegram bot for instant, conversational interaction.</li>
+          <li>Event-driven, serverless automation using ScraperAPI for accurate, scalable product data.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <div class="pcard-top">
+          <div class="pcard-title">Food Much</div>
+          <div class="pcard-date">Sep 2025</div>
+        </div>
+        <span class="pcard-tag">frontend · html/css/js</span>
+        <ul>
+          <li>Responsive food delivery website built with HTML, CSS, JavaScript, and Bootstrap.</li>
+          <li>Modern UI with dynamic navigation, feature sections, and an interactive menu.</li>
+          <li>Designed for engagement across devices, from mobile to desktop.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Skills</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Programming</div>
+      <div class="chips">
+        <span class="chip">Java</span>
+        <span class="chip">Python</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Web Development</div>
+      <div class="chips">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Databases</div>
+      <div class="chips">
+        <span class="chip">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Tools &amp; Technologies</div>
+      <div class="chips">
+        <span class="chip">Git</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">VS Code</span>
+        <span class="chip">n8n</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Concepts</div>
+      <div class="chips">
+        <span class="chip">AI automation</span>
+        <span class="chip">API integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Education</h2>
+      <div class="rule"></div>
+    </div>
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th>Degree / Certificate</th>
+          <th>Institute</th>
+          <th>Score</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>B.Tech, Computer Science Engineering</td>
+          <td>Sri Venkateswara College of Engineering</td>
+          <td class="edu-score">8.31 CGPA</td>
+          <td>2023–27</td>
+        </tr>
+        <tr>
+          <td>Intermediate</td>
+          <td>ViswaSai Junior College</td>
+          <td class="edu-score">85.4%</td>
+          <td>2021–23</td>
+        </tr>
+        <tr>
+          <td>Secondary (SSC)</td>
+          <td>SVCHS</td>
+          <td class="edu-score">10.0 CGPA</td>
+          <td>2021</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Certifications &amp; Achievements</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="mini-head">Certifications</div>
+        <ul class="simple-list">
+          <li>Programming in Java — NPTEL</li>
+          <li>GenAI for Everyone — Coursera</li>
+          <li>Programming Fundamentals using Python — Infosys Springboard</li>
+          <li>RH104: Getting Started with Linux Fundamentals 9.1 — Red Hat Academy</li>
+          <li>AI Foundation Associate — Oracle University</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mini-head">Achievements</div>
+        <ul class="simple-list">
+          <li>Top-15 finish among participating teams — Hacknova Hackathon</li>
+          <li>Winner, Technical Logo Quiz — SV College of Engineering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Get in touch</h2>
+      <div class="rule"></div>
+    </div>
+    <p style="color:rgba(255,255,255,0.75); max-width:520px;">I'm actively looking for internship opportunities in software development, AI, and automation. Reach out — I reply fast.</p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:megana.k102006@gmail.com">✉ megana.k102006@gmail.com</a>
+      <a class="contact-item" href="tel:+917013024910">☎ +91 70130 24910</a>
+      <a class="contact-item" href="https://linkedin.com/in/megana-kurugodu" target="_blank" rel="noopener">in linkedin.com/in/megana-kurugodu</a>
+    </div>
+    <div class="foot-note">// built from a single resume, deployed as a portfolio</div>
+  </div>
+</footer>
+
+</body>
+</html>
